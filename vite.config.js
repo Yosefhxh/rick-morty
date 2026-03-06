@@ -7,5 +7,8 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.js',
+    // Esto es vital para que Jenkins encuentre el reporte
+    reporters: ['default', 'junit'],
+    outputFile: 'junit.xml'
   },
 });

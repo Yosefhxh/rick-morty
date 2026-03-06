@@ -66,8 +66,15 @@ pipeline {
         }
     }
     post {
-        always {
-            cleanWs()
+    always {
+        script {
+            // Solo intenta leer el reporte si el archivo realmente existe
+            if (fileExists('junit.xml')) {
+                junit 'junit.xml'
+            } else {
+                echo "ADVERTENCIA: No se encontró junit.xml. Las pruebas pueden haber fallado antes de generar el reporte."
+                }
+            }
         }
     }
 }
