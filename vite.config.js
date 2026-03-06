@@ -3,12 +3,26 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  esbuild: {
+    loader: 'jsx',
+    include: /src\/.*\.js$/,
+    exclude: [],
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      loader: {
+        '.js': 'jsx',
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.js',
-    // Esto es vital para que Jenkins encuentre el reporte
     reporters: ['default', 'junit'],
-    outputFile: 'junit.xml'
+    outputFile: 'junit.xml',
+    coverage: {
+      reporter: ['text', 'lcov'],
+    },
   },
 });

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="0.044264167">
+    <testsuite name="src/App.test.js" timestamp="2026-03-06T17:56:09.491Z" hostname="Josephs-Laptop.local" tests="1" failures="0" errors="0" skipped="0" time="0.044264167">
+        <testcase classname="src/App.test.js" name="Verifica que el titulo existe" time="0.043448625">
+        </testcase>
+    </testsuite>
+</testsuites>
